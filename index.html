@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MozzDailly. | Preloved Aesthetic Stuff</title>
+    <!-- Google Fonts untuk font yang kekinian -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Menghubungkan ke file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Overlay untuk efek blur saat keranjang buka -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">MozzDaily</div>
+        <button class="cart-icon-btn" onclick="toggleCart()">
+            Bag <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header>
+        <span class="header-tag">✨ Curated with Love</span>
+        <h1>Curated Preloved Pieces for Your Aesthetic Daily Wear</h1>
+        <p>Pakaian preloved pilihan dengan kualitas terbaik, bersih, wangi, dan siap bikin look kamu makin stylish.</p>
+    </header>
+
+    <!-- SECTION: TENTANG TOKO (ABOUT US) -->
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>Why Shopping at MozzDaily? 🌸</h2>
+                <p>Kami percaya bahwa tampil *stylish* tidak harus merusak bumi atau menguras kantong. Setiap helai pakaian di MozzDaily telah melalui proses kurasi yang super ketat. Kami memastikan pakaian dalam kondisi prima, dicuci dengan higienis, diberi wewangian premium, dan disetrika uap sehingga langsung siap kamu pakai untuk *hangout*!</p>
+                
+                <!-- Poin-poin Keunggulan -->
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">🧼</span>
+                        <h3>Deep Cleaned</h3>
+                        <p>Sudah dicuci bersih & laundry wangi.</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🎀</span>
+                        <h3>Top Quality</h3>
+                        <p>Kondisinya mulus berkisar 85% hingga 98%.</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🌱</span>
+                        <h3>Eco-Friendly</h3>
+                        <p>Mendukung gerakan sustainable fashion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: KATALOG PRODUK -->
+    <section class="container">
+        <h2 class="section-title">Latest Drops ✨</h2>
+        <p class="section-subtitle">Koleksi terbatas, kalau suka langsung amankan ke keranjang ya!</p>
+        <div class="product-grid" id="productGrid">
+            <!-- Produk akan di-render via Javascript di bawah (Tanpa Gambar) -->
+        </div>
+    </section>
+
+    <!-- SECTION: KOMENTAR & ULASAN PEMBELI -->
+    <section class="review-section">
+        <div class="review-container">
+            <h2>Loved by Our Besties 💖</h2>
+            <p class="review-subtitle">Apa kata mereka yang sudah mengamankan outfit impiannya di sini?</p>
+            
+            <!-- Tempat List Review Muncul -->
+            <div class="reviews-list" id="reviewsList">
+                <!-- Komentar default bawaan (Akan ditambah otomatis oleh JS) -->
+            </div>
+
+            <!-- Form Buat Tulis Komentar Baru -->
+            <div class="add-review-form">
+                <h3>Tulis Ulasanmu Sis ✨</h3>
+                <form id="reviewForm" onsubmit="addNewReview(event)">
+                    <div class="form-group">
+                        <input type="text" id="reviewerName" placeholder="Nama kamu..." required>
+                    </div>
+                    <div class="form-group">
+                        <select id="reviewerRating" required>
+                            <option value="5">⭐⭐⭐⭐⭐ (5/5) Sempurna!</option>
+                            <option value="4">⭐⭐⭐⭐ (4/5) Bagus Banget</option>
+                            <option value="3">⭐⭐⭐ (3/5) Lumayan</option>
+                            <option value="2">⭐⭐ (2/5) Kurang Puas</option>
+                            <option value="1">⭐ (1/5) Kecewa</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="reviewerText" rows="3" placeholder="Ceritakan pengalaman belanjamu di sini (misal: bahannya halus banget, pengiriman cepat)..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit-review">Kirim Ulasan</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 MozzDaily. Made with love for sustainable fashion.</p>
+    </footer>
+
+    <!-- SIDEBAR KERANJANG -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Bag</h2>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        
+        <div class="cart-items-container" id="cartItems">
+            <!-- Item keranjang di-render via Javascript -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-price-box">
+                <span>Total</span>
+                <span id="cartTotal">Rp 0</span>
+            </div>
+            <button class="btn-checkout" onclick="checkoutWhatsApp()">
+                Beli via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC (TANPA GAMBAR) -->
+    <script>
+        // NOMOR WHATSAPP TOKO MOZZDAILY ✨
+        const WHATSAPP_NUMBER = "6281291028985"; 
+
+        // DATA PRODUK (Properti gambar sudah dihapus total)
+        const products = [
+            {
+                id: 1,
+                title: "Vintage Ruffle Blouse Earthtone",
+                condition: "9/10 Mulus parah, aksen brokat cantik",
+                price: 85000,
+                badge: "Must Have"
+            },
+            {
+                id: 2,
+                title: "Korean Sage Green Crinkle Shirt",
+                condition: "9.5/10 Like new, bahan adem & jatuh",
+                price: 79000,
+                badge: "Trending"
+            },
+            {
+                id: 3,
+                title: "Casual Loose Blouse Choco",
+                condition: "9/10 Bersih, model pinguin (belakang panjang)",
+                price: 65000,
+                badge: "Best Deal"
+            },
+            {
+                id: 4,
+                title: "Oversized Cute Bear Sweatshirt",
+                condition: "9.5/10 Karet kencang, hangat & gemoy",
+                price: 95000,
+                badge: "Rare Item"
+            },
+            {
+                id: 5,
+                title: "Classic Flannel Plaid Shirt",
+                condition: "8.5/10 Good condition, cocok jadi outer",
+                price: 75000,
+                badge: "Vintage Vibe"
+            },
+            {
+                id: 6,
+                title: "Crop Plaid Outer dengan Tali",
+                condition: "9/10 Unik banget, ada aksen tali serut",
+                price: 70000,
+                badge: "New In"
+            }
+        ];
+
+        let cart = [];
+
+        // Fungsi Format Rupiah
+        function formatRupiah(number) {
+            return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(number);
+        }
+
+        // Render Katalog Produk (Tanpa tag img)
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = products.map(product => `
+                <div class="product-card" style="position: relative; border: 1px solid #eae5df; padding: 20px; border-radius: 12px; background: #fff;">
+                    ${product.badge ? `<span class="badge" style="position:absolute; top:15px; left:15px; background:#c97a63; color:white; padding:4px 10px; font-size:11px; border-radius:20px; font-weight:600; text-transform:uppercase;">${product.badge}</span>` : ''}
+                    <div class="product-info" style="padding-top: 20px;">
+                        <div class="product-title" style="font-weight:600; font-size:18px; color:#2c2c2c; margin-bottom:6px;">${product.title}</div>
+                        <div class="product-condition" style="font-size:13px; color:#2e7d32; margin-bottom:8px; font-weight:500;">${product.condition}</div>
+                        <div class="product-price" style="font-weight:700; font-size:20px; color:#4a5d4e; margin-bottom:15px;">${formatRupiah(product.price)}</div>
+                        <button class="btn-add-to-cart" onclick="addToCart(${product.id})" style="width:100%; padding:12px; background:#4a5d4e; color:white; border:none; border-radius:8px; font-weight:600; cursor:pointer;">Add to Bag</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Buka / Tutup Keranjang Belanja
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('open');
+        }
+
+        // Tambah ke Keranjang
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const alreadyInCart = cart.find(item => item.id === id);
+
+            if (alreadyInCart) {
+                alert("Baju ini cuma ada 1 stok, sis! Sudah aman di dalam keranjangmu kok.");
+                return;
+            }
+
+            cart.push(product);
+            updateCartUI();
+            toggleCart(); 
+        }
+
+        // Hapus dari Keranjang
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        // Update Tampilan Keranjang (Tanpa Gambar)
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const cartItemsContainer = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="color:#888; text-align:center; margin-top:2rem;">Keranjangmu masih kosong nih.</p>';
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="cart-item" style="margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:15px;">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title" style="font-weight:600; font-size:15px; color:#2c2c2c; margin-bottom:4px;">${item.title}</div>
+                            <div class="cart-item-price" style="color:#4a5d4e; font-weight:700; font-size:14px; margin-bottom:6px;">${formatRupiah(item.price)}</div>
+                            <button class="btn-remove" onclick="removeFromCart(${item.id})" style="background:none; border:none; color:#c62828; cursor:pointer; font-size:12px; font-weight:600; padding:0;">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cartTotal').innerText = formatRupiah(total);
+        }
+
+        // Checkout via WhatsApp
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("Keranjang kamu masih kosong, pilih baju dulu yuk!");
+                return;
+            }
+            let message = "Halo Sis, aku mau order baju preloved di MozzDaily dong:\n\n";
+            cart.forEach((item, index) => {
+                message += `${index + 1}. *${item.title}* - ${formatRupiah(item.price)}\n`;
+            });
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            message += `\n*Total Harga:* ${formatRupiah(total)}\n\n`;
+            message += "Apakah masih ready? ✨";
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Data Awal Ulasan/Review Pembeli
+        const initialReviews = [
+            { name: "Clarissa Putri", rating: 5, text: "Kaget banget pas buka paketnya, bajunya beneran wangi banget kaya habis dari laundry mahal! Kondisinya juga mulus parah ga keliatan kalau thrifting. Bakal langganan sih ini! 💕" },
+            { name: "Nabila S.", rating: 5, text: "Kemeja sage-nya gemoy pol! Warnanya sesuai foto, bahannya adem. Gak nyesel rebutan pas drop kemaren hihi. Thank you seller!" }
+        ];
+
+        // Render Review ke Halaman
+        function renderReviews() {
+            const listContainer = document.getElementById('reviewsList');
+            if (!listContainer) return;
+            listContainer.innerHTML = initialReviews.map(rev => {
+                const stars = "⭐".repeat(rev.rating);
+                return `
+                    <div class="review-card" style="background:white; padding:20px; border-radius:8px; margin-bottom:15px; border:1px solid #eae5df;">
+                        <div class="review-top" style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                            <span class="reviewer-name" style="font-weight:600; color:#2c2c2c;">${rev.name}</span>
+                            <span class="reviewer-stars" style="color:#ffb300;">${stars}</span>
+                        </div>
+                        <p class="review-text" style="font-style:italic; color:#555; font-size:14px; line-height:1.5;">"${rev.text}"</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Kirim Ulasan Baru
+        function addNewReview(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('reviewerName');
+            const ratingInput = document.getElementById('reviewerRating');
+            const textInput = document.getElementById('reviewerText');
+            
+            const newReview = { 
+                name: nameInput.value, 
+                rating: parseInt(ratingInput.value), 
+                text: textInput.value 
+            };
+            
+            initialReviews.unshift(newReview);
+            renderReviews();
+            document.getElementById('reviewForm').reset();
+            alert("Terima kasih ulasannya ya, kak! Masukan kamu berharga banget 🌸");
+        }
+
+        // Inisialisasi data saat web dibuka
+        renderReviews();
+        renderProducts();
+    </script>
+</body>
+</html>
